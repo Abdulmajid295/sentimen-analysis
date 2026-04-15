@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Sentiment Analysis</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        .container {
+            width: 400px;
+            padding: 30px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+            text-align: center;
+            color: white;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        textarea {
+            width: 100%;
+            height: 100px;
+            border: none;
+            outline: none;
+            border-radius: 10px;
+            padding: 10px;
+            resize: none;
+            font-size: 14px;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 10px;
+            background: #00c6ff;
+            background: linear-gradient(to right, #00c6ff, #0072ff);
+            color: white;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            opacity: 0.9;
+        }
+
+        .result {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: 500;
+        }
+
+        .positif {
+            color: #00ff9d;
+        }
+
+        .negatif {
+            color: #ff4d4d;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>💬 Sentiment Analysis</h2>
+
+        <form method="POST">
+            <textarea name="text" placeholder="Ketik ulasan di sini..."></textarea>
+            <button type="submit">Analisis</button>
+        </form>
+
+        {% if prediction %}
+        <div class="result">
+            Hasil:
+            <span class="{{ 'positif' if prediction == 'positif' else 'negatif' }}">
+                {{ prediction }}
+            </span>
+        </div>
+        {% endif %}
+    </div>
+
+</body>
+</html>
